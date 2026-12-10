@@ -1,0 +1,15 @@
+{
+  "_comment": "Illustrative Irish semi-detached: south roof 35 deg, 8 modules in 2 rows, chimney stack on the roof. Replace every number with surveyed values.",
+  "site": {"county": "Dublin", "alt": 20},
+  "roof": {"tilt": 35, "azimuth": 180},
+  "module": {"w": 1.134, "h": 1.762, "wp": 440, "groups": 3, "group_split": "slope"},
+  "blocks": [
+    {"a0": 0.5, "b0": 0.4, "cols": 4, "rows": 2, "gap": 0.02, "string": 1}
+  ],
+  "obstacles": [
+    {"name": "chimney", "base": [[5.4, 1.2], [6.2, 1.2], [6.2, 2.0], [5.4, 2.0]], "heights": [1.2, 1.2, 1.0, 1.0]}
+  ],
+  "optimiser": {"eff": 0.996, "cost_eur": 50},
+  "economics": {"price_eur_kwh": 0.25, "life_years": 20},
+  "pvgis": {"year": 2020, "loss": 14}
+}
