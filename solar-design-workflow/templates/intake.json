@@ -1,0 +1,19 @@
+{
+  "name": "My home solar",
+  "site": {"county": "Dublin", "lat": null, "lon": null},
+  "load": {"type": "annual", "annual_kwh": 4200, "path": null, "csv_time": null, "csv_kwh": null, "csv_minutes": 60,
+           "_types": "hdf (ESB Networks) | csv | ha | annual"},
+  "has_existing_pv": false,
+  "module": {"wp": 440, "w": 1.134, "h": 1.762},
+  "system": {"inverter_kw": null, "export_kw": 6, "phase": 1},
+  "roof": {"faces": [
+    {"name": "south", "tilt": 35, "azimuth": 180, "share": 1.0, "max_kwp": 6.0, "shading_config": null}
+  ]},
+  "tariff": {"day_rate": 0.35, "night_rate": null, "night_start": 23, "night_end": 8, "export_rate": 0.185},
+  "costs": {"fixed": 1500, "per_kwp": 900, "battery_per_kwh": 550, "optimiser_each": 50},
+  "grant": "auto",
+  "battery_options_kwh": [0, 5, 10],
+  "target_payback_years": 8,
+  "venv_python": null,
+  "_notes": "azimuth is COMPASS degrees (180 = south, 90 = east, 270 = west). Replace placeholders with bills/quotes."
+}
