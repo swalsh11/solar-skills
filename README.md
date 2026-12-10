@@ -9,7 +9,7 @@ Three [Claude](https://claude.com/claude-code) skills for home solar design, bui
 | [`pv-shading-optimiser`](pv-shading-optimiser/SKILL.md) | How much does a chimney/tree/gable cost me, and do module-level optimisers pay back? 3D shadow geometry + real beam irradiance + bypass-diode string model. |
 
 Most solar-sizing skills use annual kWh and peak-sun-hours rules of thumb; these simulate every hour against a real load profile
-(see [benchmark](solar-array-sizing/references/benchmark.md)).
+(see [BENCHMARK.md](BENCHMARK.md)).
 
 ## Install
 ```bash

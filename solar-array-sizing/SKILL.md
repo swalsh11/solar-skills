@@ -38,4 +38,4 @@ Other countries: `--country none` and supply `--day-rate --export-rate --export-
 ## Output to give the user
 Recommended kWp (and panel count), annual yield, SC/SS, export, bill saving, payback, NPV, battery verdict, the single assumption that would change the answer, and what to check next (quotes, tariff, shading).
 
-See `references/benchmark.md` for how this compares with other solar skills.
+See `BENCHMARK.md` at the repo root for how this compares with other solar skills.
