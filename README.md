@@ -29,6 +29,9 @@ python3 solar-array-sizing/scripts/pv_size.py --county Cork --tilt 35 --azimuth 
 County coordinates, SEAI grant formula, Clean Export Guarantee default, ESB HDF import and a sourced rules/assumptions sheet
 ([`references/ireland.md`](solar-array-sizing/references/ireland.md)). Other countries: `--country none` and supply your own rates.
 
+## Quality
+26 offline tests (`pip install pytest && pytest -q`), 11 skill evals in [`evals/evals.json`](evals/evals.json), and a live check that yields match PVGIS within 2.3% ([VALIDATION.md](VALIDATION.md)). Benchmark against similar tools: [BENCHMARK.md](BENCHMARK.md).
+
 ## Disclaimer
 Design estimates only - not a quote, not a BER/DEAP input, not a grid-connection or structural assessment.
 Tariffs, costs and grants in the defaults are placeholders; items marked **[verify]** in the Ireland reference were not confirmed from official sources.

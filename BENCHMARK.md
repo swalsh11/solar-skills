@@ -6,7 +6,7 @@ Method: each repo's README and SKILL.md/main script were read (marked below); an
 
 | Project | Type | Load data | Irradiance | Battery | Tariffs / region | Shading | Workflow | Scripts + tests |
 |---|---|---|---|---|---|---|---|---|
-| **this repo** (3 skills) | agent skills | interval (ESB HDF, CSV, HA) or annual | PVGIS hourly, 2015-22 mean | hourly dispatch | IE: SEAI grant, CEG export, day/night; `--country none` generic | hourly geometric + bypass-diode + optimiser value | gated 5 stages, `project.json`, re-run, report | scripts yes; **no tests yet** |
+| **this repo** (3 skills) | agent skills | interval (ESB HDF, CSV, HA) or annual | PVGIS hourly, 2015-22 mean | hourly dispatch | IE: SEAI grant, CEG export, day/night; `--country none` generic | hourly geometric + bypass-diode + optimiser value | gated 5 stages, `project.json`, re-run, report | scripts yes; 26 tests + evals |
 | [felixkarevo/solarenergy-photovoltaic-agent-skills](https://github.com/felixkarevo/solarenergy-photovoltaic-agent-skills) | agent skill + 10 references | appliance W x hours (rule of thumb) | peak-sun-hour / specific-yield anchors, monthly | formula (autonomy / DoD) | German/EU | word rating only | gated 8-step decision sequence; no state/report | none; `evals.json` prompts |
 | [marfillaster/solar-skills](https://github.com/marfillaster/solar-skills) | Claude plugin, 3 skills | **real** hourly from SolisCloud/Deye export | none (analyses existing system) | empirical from measured data | flat/tiered/TOU, user region | none | export -> analyse, 9-question intake, md report | stdlib scripts, 180 tests |
 | [emconsulting-ai/solar-pv-proposal-skill](https://github.com/emconsulting-ai/solar-pv-proposal-skill) | agent skill | monthly kWh | company productivity constant | not modelled | Brazil, commercial | none | gated: questions -> calc.json -> deck -> verification pass | `calc_solar.py`; no tests stated |
@@ -27,8 +27,8 @@ Not read: `pv-sizing` (PyPI served a bot-challenge page), the omer-metin renewab
 ## Where others are ahead (gaps to close)
 | Gap | Seen in | Action |
 |---|---|---|
-| No automated tests | marfillaster (180), CSolar (fixtures), PVLab | add pytest with recorded PVGIS fixtures; test geometry (shadow direction), grant formula, dispatch energy balance |
-| No skill evals (trigger/behaviour prompts) | felixkarevo `evals.json` | add `evals.json` for the three skills |
+| ~~No automated tests~~ done | marfillaster (180), CSolar (fixtures), PVLab | 26 pytest tests on a recorded PVGIS year; mutation-checked (see VALIDATION.md) |
+| ~~No skill evals~~ done | felixkarevo `evals.json` | `evals/evals.json`, 11 prompts with must/should checks |
 | No battery ageing / cost of cycling | BREOS, PVLab, marfillaster | optional degradation + replacement cost in NPV |
 | Hourly resolution only | PVLab (15-min) | optional 30-min dispatch for ESB HDF |
 | Report is markdown only | CSolar (HTML/PDF), emconsulting (deck) | optional HTML/docx export; verification pass that recomputes headline numbers from results/ |
@@ -38,5 +38,5 @@ Not read: `pv-sizing` (PyPI served a bot-challenge page), the omer-metin renewab
 
 ## Take-aways
 - Keep the niche: **data-driven + Irish + shading + workflow**. Do not chase off-grid/camper design (felixkarevo) or commercial decks (emconsulting).
-- Credibility work next: tests, evals, and a validation page comparing `pv_size.py` yield with PVGIS's own calculator (CSolar tolerates +/-4%).
+- Credibility work done: tests, evals, yield validated against PVGIS PVcalc (worst 2.3%, CSolar tolerates +/-4%). Next: validate shading against a commercial tool, add battery ageing.
 - Licensing note: PVLab is PolyForm Noncommercial - do not copy code; ideas only.

@@ -47,6 +47,32 @@ def build_panels(cfg):
     return out
 
 
+def roof_frame(tilt_deg, azimuth_deg):
+    """Unit vectors (E,N,Up): across-slope `ah`, up-slope `uh`, outward normal `nrm` for a roof facing compass `azimuth_deg`."""
+    B, Az = np.radians(tilt_deg), np.radians(azimuth_deg)
+    hd = np.array([np.sin(Az), np.cos(Az)])                       # horizontal down-slope (E,N)
+    ah = np.array([-np.cos(Az), np.sin(Az), 0.0])
+    uh = np.array([-hd[0] * np.cos(B), -hd[1] * np.cos(B), np.sin(B)])
+    nrm = np.array([hd[0] * np.sin(B), hd[1] * np.sin(B), np.cos(B)])
+    return ah, uh, nrm
+
+
+def sun_ray(elevation_deg, azimuth_deg):
+    """Direction light travels (E,N,Up) for a sun at compass azimuth / elevation."""
+    e, A = np.radians(elevation_deg), np.radians(azimuth_deg)
+    return np.array([-np.cos(e) * np.sin(A), -np.cos(e) * np.cos(A), -np.sin(e)])
+
+
+def project_to_roof(point, ray, ah, uh, nrm):
+    """Project a world point along the sun ray onto the roof plane -> (a, b) or None if behind/parallel."""
+    nd = nrm.dot(ray)
+    if nd >= -1e-6: return None
+    t = -nrm.dot(point) / nd
+    if t <= 0: return None
+    S = point + t * ray
+    return float(S.dot(ah)), float(S.dot(uh))
+
+
 def mpp(groups):
     """Global MPP of series groups with ideal current 1: bypass diodes let strong groups run at the weak group's expense."""
     return max((I * sum(1 for c in groups if c >= I - 1e-9) for I in groups), default=0.0)
@@ -65,11 +91,7 @@ def main():
     panels = build_panels(cfg); N = len(panels)
     kwp = N * M["wp"] / 1000
     # --- frames
-    B = np.radians(R["tilt"]); Az = np.radians(R["azimuth"])
-    hd = np.array([np.sin(Az), np.cos(Az)])                       # horizontal down-slope (E,N)
-    ah = np.array([-np.cos(Az), np.sin(Az), 0.0])                 # across
-    uh = np.array([-hd[0] * np.cos(B), -hd[1] * np.cos(B), np.sin(B)])   # up-slope
-    nrm = np.array([hd[0] * np.sin(B), hd[1] * np.sin(B), np.cos(B)])
+    ah, uh, nrm = roof_frame(R["tilt"], R["azimuth"])
     surf = lambda a, b, h=0.0: a * ah + b * uh + h * np.array([0, 0, 1.0])
     to_ab = lambda P: (float(P.dot(ah)), float(P.dot(uh)))
     obstacles = []
@@ -88,17 +110,15 @@ def main():
     for i in range(len(P)):
         if el[i] <= 1 or pbeam[i] <= 1e-6:
             continue
-        e, A = np.radians(el[i]), np.radians(az[i])
-        d = np.array([-np.cos(e) * np.sin(A), -np.cos(e) * np.cos(A), -np.sin(e)])
-        nd = nrm.dot(d)
-        if nd >= -1e-6:                                            # sun behind the roof plane
+        d = sun_ray(el[i], az[i])
+        if nrm.dot(d) >= -1e-6:                                    # sun behind the roof plane
             continue
         polys = []
         for _, base, tops in obstacles:
             pts = [to_ab(p) for p in base]
             for T in tops:
-                t = -nrm.dot(T) / nd
-                if t > 0: pts.append(to_ab(T + t * d))
+                q = project_to_roof(T, d, ah, uh, nrm)
+                if q: pts.append(q)
             try:
                 sh = Polygon(pts).convex_hull
                 if sh.area > 1e-4: polys.append(sh)

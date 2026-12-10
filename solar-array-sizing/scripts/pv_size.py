@@ -77,7 +77,7 @@ def synthetic(annual_kwh):
     loc = idx.tz_convert(TZ)
     h = loc.hour.values
     shape = 0.35 + 0.5 * np.exp(-((h - 7.5) ** 2) / 4) + 1.0 * np.exp(-((h - 19) ** 2) / 8)
-    season = 1 + 0.2 * np.cos(2 * np.pi * (loc.dayofyear.values - 15) / 365)
+    season = 1 + 0.2 * np.cos(2 * np.pi * (loc.day_of_year.values - 15) / 365)
     v = shape * season
     return pd.Series(v / v.sum() * annual_kwh, index=idx)
 
