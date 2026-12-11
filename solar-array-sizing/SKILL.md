@@ -33,6 +33,7 @@ Other countries: `--country none` and supply `--day-rate --export-rate --export-
 - Import-only meter data under-states load if PV already exists (self-used PV is invisible). Use gross consumption or pre-PV months. The script warns below 330 days of data.
 - Prices, costs and tariffs are placeholders until the user supplies bills/quotes. NPV and payback inherit that uncertainty.
 - PVGIS yield is the mean of 2015-2022; interannual spread in Ireland is about +/-5-8%.
+- Validated against one measured Irish system: modelled PV was ~8% above measured (autumn 2026) and a greedy battery is a best case versus a controller that grid-charges (see `VALIDATION.md`). Present yield as an upper estimate; try `--loss 18` for shaded or dusty roofs.
 - Not a quote, not a BER/DEAP input, not a grid-connection assessment.
 
 ## Output to give the user

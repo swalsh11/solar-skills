@@ -36,6 +36,7 @@ Do not use `--break-system-packages` on a managed system Python.
   string MPP = best `I x (groups able to carry I)`. Optimised modules run at their own MPP x optimiser efficiency.
 - Hour loss = PVGIS array output x (beam share Gb/G(i)) x (1 - shaded power fraction). Real beam share, no assumed ratio.
 - Not modelled: diffuse shading, soiling/snow, tree growth, MPPT low-voltage limits, temperature. Hourly steps average short shadows.
+- Validated on one roof: timing matched an installer design app (r 0.82-0.85) but magnitude was about half; treat the result as a **lower bound** for the modelled obstacles and survey other sources of shade (`--hourly-csv` writes hourly loss for your own comparison). See `VALIDATION.md`.
 - Convex hull assumes simple obstacles; model a complex shape as several obstacles.
 
 ## Output to give the user

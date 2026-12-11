@@ -27,7 +27,7 @@ Not read: `pv-sizing` (PyPI served a bot-challenge page), the omer-metin renewab
 ## Where others are ahead (gaps to close)
 | Gap | Seen in | Action |
 |---|---|---|
-| ~~No automated tests~~ done | marfillaster (180), CSolar (fixtures), PVLab | 26 pytest tests on a recorded PVGIS year; mutation-checked (see VALIDATION.md) |
+| ~~No automated tests~~ done | marfillaster (180), CSolar (fixtures), PVLab | 27 pytest tests on a recorded PVGIS year; mutation-checked (see VALIDATION.md) |
 | ~~No skill evals~~ done | felixkarevo `evals.json` | `evals/evals.json`, 11 prompts with must/should checks |
 | No battery ageing / cost of cycling | BREOS, PVLab, marfillaster | optional degradation + replacement cost in NPV |
 | Hourly resolution only | PVLab (15-min) | optional 30-min dispatch for ESB HDF |
@@ -38,5 +38,5 @@ Not read: `pv-sizing` (PyPI served a bot-challenge page), the omer-metin renewab
 
 ## Take-aways
 - Keep the niche: **data-driven + Irish + shading + workflow**. Do not chase off-grid/camper design (felixkarevo) or commercial decks (emconsulting).
-- Credibility work done: tests, evals, yield validated against PVGIS PVcalc (worst 2.3%, CSolar tolerates +/-4%). Next: validate shading against a commercial tool, add battery ageing.
+- Credibility work done: tests, evals, yield validated against PVGIS PVcalc (worst 2.3%, CSolar tolerates +/-4%). Validated once against a measured system and an installer design-app report (see VALIDATION.md). Next: a second site and a commercial tool, battery ageing, grid-charging dispatch.
 - Licensing note: PVLab is PolyForm Noncommercial - do not copy code; ideas only.

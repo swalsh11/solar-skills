@@ -30,7 +30,7 @@ County coordinates, SEAI grant formula, Clean Export Guarantee default, ESB HDF 
 ([`references/ireland.md`](solar-array-sizing/references/ireland.md)). Other countries: `--country none` and supply your own rates.
 
 ## Quality
-26 offline tests (`pip install pytest && pytest -q`), 11 skill evals in [`evals/evals.json`](evals/evals.json), and a live check that yields match PVGIS within 2.3% ([VALIDATION.md](VALIDATION.md)). Benchmark against similar tools: [BENCHMARK.md](BENCHMARK.md).
+27 offline tests (`pip install pytest && pytest -q`), 11 skill evals in [`evals/evals.json`](evals/evals.json), and a live check that yields match PVGIS within 2.3%, and a validation against a measured system and an installer report ([VALIDATION.md](VALIDATION.md); reproduce with `validation/validate_measured.py`). Benchmark against similar tools: [BENCHMARK.md](BENCHMARK.md).
 
 ## Disclaimer
 Design estimates only - not a quote, not a BER/DEAP input, not a grid-connection or structural assessment.

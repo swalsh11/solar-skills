@@ -80,7 +80,8 @@ def mpp(groups):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("config"); ap.add_argument("--json", action="store_true")
-    ap.add_argument("--target-payback", type=float, default=8); o = ap.parse_args()
+    ap.add_argument("--target-payback", type=float, default=8)
+    ap.add_argument("--hourly-csv", help="write per-hour beam shading loss (no optimisers) for validation"); o = ap.parse_args()
     cfg = json.load(open(o.config)); S = cfg["site"]
     if "county" in S:                                   # Ireland: county -> approx lat/lon
         cs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ie_counties.json")))
@@ -105,7 +106,7 @@ def main():
     sp = pvlib.solarposition.get_solarposition(P.index, S["lat"], S["lon"], S.get("alt", 0))
     el, az = sp["apparent_elevation"].values, sp["azimuth"].values
     pbeam = (P.values * np.where(Gi.values > 1, Gb.values / Gi.values.clip(min=1), 0)).clip(min=0)   # kWh beam-driven per hour
-    steps = []                                                     # (beam kWh, [N][G] group capacity) only for shaded hours
+    steps = []; step_i = []                                        # (beam kWh, [N][G] group capacity) only for shaded hours
     pan_poly = [box(a, b, a + W, b + H) for a, b, _ in panels]
     for i in range(len(P)):
         if el[i] <= 1 or pbeam[i] <= 1e-6:
@@ -134,7 +135,7 @@ def main():
                 inter = gb.intersection(shadow); f = inter.area / gb.area if not inter.is_empty else 0.0
                 cs.append(1 - f); any_sh |= f > 0
             caps.append(cs)
-        if any_sh: steps.append((pbeam[i], caps))
+        if any_sh: steps.append((pbeam[i], caps)); step_i.append(i)
     strings = sorted({s for _, _, s in panels}); sidx = {s: [i for i, p in enumerate(panels) if p[2] == s] for s in strings}
 
     def power(caps, optset):                                       # in "ideal module" units; ideal = N
@@ -147,6 +148,10 @@ def main():
             tot += mpp(rest) / G
         return tot
     base_total = float(P.sum())
+    if o.hourly_csv:
+        hl = pd.Series(0.0, index=P.index, name="shading_loss_kwh"); hp = pd.Series(P.values, index=P.index, name="array_kwh")
+        for (w, cm), i in zip(steps, step_i): hl.iloc[i] = w * (1 - power(cm, set()) / N)
+        pd.concat([hp, hl], axis=1).to_csv(o.hourly_csv)
     score = np.zeros(N)
     for w, cm in steps:
         for i in range(N): score[i] += w * sum(1 - c for c in cm[i])

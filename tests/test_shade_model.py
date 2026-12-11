@@ -74,3 +74,13 @@ def test_taller_obstacle_loses_more_and_optimisers_recover(offline, tmp_path, mo
 def test_optimiser_count_never_beats_all_optimised_loss(offline, tmp_path, monkeypatch, capsys):
     o = _run(_cfg(_chimney(2.0), tmp_path), monkeypatch, capsys)
     assert o["shading_loss_all_optimised_kwh"] <= o["shading_loss_no_optimisers_kwh"]
+
+
+def test_hourly_csv_sums_to_reported_loss(offline, tmp_path, monkeypatch, capsys):
+    import pandas as pd
+    out_csv = tmp_path / "h.csv"
+    monkeypatch.setattr(sys, "argv", ["shade_model", _cfg(_chimney(1.5), tmp_path), "--json", "--hourly-csv", str(out_csv)])
+    sm.main(); o = json.loads(capsys.readouterr().out)
+    h = pd.read_csv(out_csv, index_col=0)
+    assert h.shading_loss_kwh.sum() == pytest.approx(o["shading_loss_no_optimisers_kwh"], abs=1.0)
+    assert (h.shading_loss_kwh >= 0).all() and (h.shading_loss_kwh <= h.array_kwh + 1e-9).all()
